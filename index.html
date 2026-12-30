@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أحمد البشبيشي</title>
+<meta name="theme-color" content="#2a1730">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أحمد البشبيشي">
+<meta property="og:url" content="https://am9161290-oss.github.io/bouquet-ahmed/">
+<meta property="og:title" content="أحمد البشبيشي">
+<meta property="og:description" content="في حاجة صغيرة مستنياك جوه… افتحها وشوف بنفسك 🌹">
+<meta property="og:image" content="https://am9161290-oss.github.io/bouquet-ahmed/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="بوكيه ورد أحمر وكارت رسالة">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أحمد البشبيشي">
+<meta name="twitter:description" content="في حاجة صغيرة مستنياك جوه… افتحها وشوف بنفسك 🌹">
+<meta name="twitter:image" content="https://am9161290-oss.github.io/bouquet-ahmed/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="bouquet.webp" fetchpriority="high">
+<style>
+  :root{ color-scheme:dark; --red:#b3163a; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden}
+  .noanim *{transition:none!important;animation:none!important}
+  body{
+    height:100vh; height:100dvh;
+    display:grid; grid-template-rows:minmax(0,1fr) auto;
+    font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:radial-gradient(120% 80% at 50% 14%, #5a3352 0%, #43264a 34%, #2c1a37 64%, #170e21 100%);
+    overscroll-behavior:none;
+  }
+
+  /* ---------- background ---------- */
+  .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:strict;z-index:0}
+  .bg i{position:absolute;border-radius:50%;opacity:.2;will-change:transform,opacity;
+    background:radial-gradient(circle at 35% 35%, rgba(255,226,236,.85), rgba(255,170,200,.22) 45%, rgba(255,170,200,0) 70%);
+    animation:float linear infinite}
+  @keyframes float{0%{transform:translate3d(0,10vh,0) scale(.9);opacity:0}12%{opacity:.28}88%{opacity:.2}100%{transform:translate3d(6px,-18vh,0) scale(1.1);opacity:0}}
+  .bg b{position:absolute;width:3px;height:3px;border-radius:50%;opacity:0;will-change:opacity,transform;
+    background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.65) 40%,rgba(255,255,255,0) 72%);
+    animation:twinkle 4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1)}}
+  .bg u{position:absolute;top:-24px;pointer-events:none;opacity:0;will-change:transform,opacity;
+    border-radius:60% 60% 60% 60% / 80% 80% 40% 40%;
+    background:linear-gradient(160deg,#e8304f,#9c0d28);
+    animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate3d(0,-6vh,0) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translate3d(var(--dx,20px),108vh,0) rotate(320deg);opacity:0}}
+
+  /* ---------- bouquet ---------- */
+  .scene{position:relative;min-height:0;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+  .scene.grabbing{cursor:grabbing}
+  .art{position:absolute;inset:3.5% 2.5% 4px;perspective:1100px}
+  .tilt{position:absolute;inset:0;transform:translateZ(0);transform-origin:50% 88%;will-change:transform;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .tilt.dragging{transition:none}
+  .bq{position:absolute;inset:0;animation:rise 1.15s cubic-bezier(.18,.9,.24,1) both;will-change:transform,opacity}
+  @keyframes rise{
+    0%{opacity:0;transform:translate3d(0,8%,0) scale(.9)}
+    55%{opacity:1}
+    100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  }
+  .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+    -webkit-user-drag:none;user-select:none}
+  .art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+  /* butterfly: own layer, moved with a compositor-only transform */
+  .fly{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;pointer-events:none}
+  .fly svg{position:absolute;left:-110px;top:-110px;width:220px;height:220px;overflow:visible}
+
+  /* ---------- card ---------- */
+  .stage{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+    padding:0 0 max(8px,env(safe-area-inset-bottom));animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) .28s both}
+  @keyframes fadeUp{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+  .card{position:relative;width:min(86vw,330px);height:clamp(212px,40svh,348px);
+    perspective:1200px;cursor:pointer;transform:translateZ(0)}
+  .face{position:absolute;inset:0;border-radius:16px;overflow:hidden;
+    background:radial-gradient(120% 90% at 30% 8%, #fffdf8 0%, #fdf7ec 55%, #f2e8d6 100%);
+    box-shadow:0 14px 30px rgba(0,0,0,.42), 0 1px 0 rgba(255,255,255,.6) inset, 0 0 0 1px rgba(179,22,58,.09) inset}
+  .inside{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(3px,1.2vh,10px);padding:clamp(12px,4vw,24px);opacity:0;transition:opacity .45s ease .35s}
+  body.open .inside{opacity:1}
+  .cover{transform-origin:top center;backface-visibility:hidden;will-change:transform;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    padding:clamp(12px,4vw,20px) 16px clamp(12px,3.6vw,18px);
+    transition:transform .8s cubic-bezier(.5,.05,.2,1),opacity .25s ease .5s}
+  body.open .cover{transform:rotateX(-172deg);opacity:0}
+
+  .to{font-family:'Amiri',serif;font-weight:700;color:var(--red);
+    font-size:clamp(17px,4.8vw,24px);line-height:1.3}
+  .from{color:#8a7480;font-size:clamp(10.5px,3vw,12.5px)}
+  .seal{width:clamp(52px,15vw,68px);height:clamp(52px,15vw,68px);border-radius:50%;position:relative;display:grid;place-items:center;
+    background:radial-gradient(circle at 34% 28%, #f6e3b6 0%, #dcb271 40%, #b3833f 78%, #8d6127 100%);
+    box-shadow:0 5px 12px rgba(120,80,20,.32), 0 1px 0 rgba(255,255,255,.55) inset}
+  .seal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(255,255,255,.5)}
+  .seal svg{width:52%;height:52%;opacity:.85}
+
+  .poem{margin:0;padding:0;list-style:none;text-align:center;
+    font-family:'Amiri',serif;font-size:clamp(13px,3.9vw,19px);line-height:1.72;color:#3a2233}
+  .poem li{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+  body.open .poem li{opacity:1;transform:none}
+  body.open .poem li:nth-child(1){transition-delay:.5s}
+  body.open .poem li:nth-child(2){transition-delay:.62s}
+  body.open .poem li:nth-child(3){transition-delay:.74s}
+  body.open .poem li:nth-child(4){transition-delay:.86s;color:var(--red)}
+  .rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,rgba(179,22,58,.45),transparent)}
+  .orn{font-family:'Amiri',serif;color:rgba(179,22,58,.5);font-size:13px;letter-spacing:.3em}
+
+  .hint{justify-self:center;margin:6px 0 0;padding:5px 12px;border-radius:999px;
+    background:rgba(20,10,24,.55);border:1px solid rgba(255,205,225,.24);
+    color:#e9c3d3;font-size:11.5px;transition:opacity .4s ease;animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+  body.open .hint{opacity:0;pointer-events:none;animation:none}
+
+  /* ---------- landscape / wide ---------- */
+  @media (orientation:landscape) and (max-height:560px){
+    body{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+    .scene{grid-column:1;grid-row:1}
+    .stage{grid-column:2;grid-row:1;align-items:center;padding:10px 16px 10px 4px}
+    .card{width:min(44vw,330px);height:min(84svh,330px)}
+  }
+  @media (min-width:900px) and (min-height:620px){
+    body{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+    .scene{grid-column:1;grid-row:1}
+    .stage{grid-column:2;grid-row:1;justify-content:center;align-items:center;padding:24px 48px 24px 8px}
+    .card{height:min(74svh,460px);width:min(34vw,380px)}
+    .hint{font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bg i,.bg b,.bg u,.hint{animation:none}
+    .bq,.stage{animation:none}
+    .bg i{opacity:.18}
+  }
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+
+<div class="scene">
+  <div class="art" id="art">
+   <div class="tilt" id="tilt">
+    <div class="bq" id="bq">
+    <img id="bouquet" src="bouquet.webp" alt="بوكيه ورد أحمر حقيقي بفيونكة دهبي" width="1035" height="1319" fetchpriority="high" decoding="sync">
+    <svg viewBox="0 0 1035 1319" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <g id="tag" transform="translate(690 1035) rotate(12)">
+        <path d="M -4 -10 C -8 -30 -16 -48 -26 -64" stroke="rgba(215,196,160,.9)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="-80" y="0" width="160" height="92" rx="14" fill="url(#tagG)" stroke="rgba(140,115,80,.45)" stroke-width="1.4"/>
+        <circle cx="-54" cy="19" r="5" fill="#8d6f4a"/>
+        <text x="6" y="58" text-anchor="middle" font-family="Amiri, serif" font-size="35" fill="#5a4429" direction="rtl">إلى فاطمة</text>
+      </g>
+      <defs>
+        <linearGradient id="tagG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e8d5ae"/><stop offset="100%" stop-color="#c8ac7c"/>
+        </linearGradient>
+        <linearGradient id="wingG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8fbcff"/><stop offset="42%" stop-color="#2f6fe0"/><stop offset="100%" stop-color="#132a70"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    </div>
+   </div>
+  </div>
+
+  <div class="fly" id="fly">
+    <svg viewBox="-110 -110 220 220" aria-hidden="true">
+      <g id="wl"></g>
+      <g id="wr"></g>
+      <ellipse cx="0" cy="6" rx="4.6" ry="19" fill="#1b1a33"/>
+      <circle cx="0" cy="-14" r="5.2" fill="#22203d"/>
+      <path d="M -2 -18 C -8 -28 -14 -32 -20 -33" stroke="#2a2748" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M 2 -18 C 8 -28 14 -32 20 -33" stroke="#2a2748" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="card" id="card" role="button" tabindex="0" aria-label="افتح الرسالة" aria-expanded="false">
+    <div class="face inside">
+      <div class="to" data-to>إلى الغالية</div>
+      <ul class="poem" id="poem"></ul>
+      <div class="rule"></div>
+      <div class="from" data-from>من أحمد</div>
+      <div class="orn">❦</div>
+    </div>
+    <div class="face cover">
+      <div class="to" data-to>إلى الغالية</div>
+      <div class="seal">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#6d4a18" stroke-width="1.6" stroke-linecap="round">
+          <path d="M20 12c4 0 7 2.6 7 6s-3 6-7 6-7-2.6-7-6 3-6 7-6z"/>
+          <path d="M20 15.5c2.2 0 3.8 1.2 3.8 2.8S22.2 21 20 21s-3.8-1.1-3.8-2.7 1.6-2.8 3.8-2.8z"/>
+          <path d="M20 24v6M20 27l-4 3M20 27l4 3"/>
+        </svg>
+      </div>
+      <div class="from" data-from>من أحمد</div>
+    </div>
+  </div>
+  <div class="hint" id="hint">المس الكارت · لِفّ البوكيه بإيدك</div>
+</div>
+
+<script>
+/* ============================================================
+   غيّر من هنا بس
+   ============================================================ */
+const CONFIG = {
+  to:   "إلى فاطمة",              // ← اسم اللي هتبعتهولها
+  from: "من أحمد",
+  lines: [
+    "كل الورد اللي قدامك ده",
+    "مش هيكفي يقول اللي جوايا",
+    "بس فيه دعوة صغيرة جواه:",
+    "إن يومك يبقى حلو زيك"
+  ]
+};
+/* ============================================================ */
+
+const q = new URLSearchParams(location.search);
+
+/* ---- نصوص ---- */
+document.querySelectorAll('[data-to]').forEach(n=>n.textContent=CONFIG.to);
+document.querySelectorAll('[data-from]').forEach(n=>n.textContent=CONFIG.from);
+document.querySelector('#tag text').textContent=CONFIG.to;
+const poemEl=document.getElementById('poem');
+CONFIG.lines.forEach(l=>{const li=document.createElement('li');li.textContent=l;poemEl.appendChild(li);});
+
+/* ---- خلفية خفيفة (كل الحركة transform/opacity فقط) ---- */
+(function bg(){
+  const box=document.getElementById('bg');
+  let seed=20261230;
+  const rnd=()=>{seed|=0;seed=(seed+0x6d2b79f5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;};
+  const R=(a,b)=>a+(b-a)*rnd();
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<10;i++){
+    const d=document.createElement('i'), sz=R(6,16);
+    d.style.cssText=`width:${sz}px;height:${sz}px;left:${R(0,100)}%;top:${R(20,100)}%;opacity:${R(.08,.24)};animation-duration:${R(18,34)}s;animation-delay:-${R(0,24)}s`;
+    frag.appendChild(d);
+  }
+  for(let i=0;i<8;i++){
+    const s=document.createElement('b');
+    s.style.cssText=`left:${R(4,96)}%;top:${R(4,96)}%;animation-delay:-${R(0,4)}s`;
+    frag.appendChild(s);
+  }
+  for(let i=0;i<5;i++){
+    const p=document.createElement('u'), w=R(7,11);
+    p.style.cssText=`width:${w}px;height:${w*1.25}px;left:${R(4,96)}%;animation-duration:${R(13,22)}s;animation-delay:-${R(0,18)}s;--dx:${R(-40,40)}px`;
+    frag.appendChild(p);
+  }
+  box.appendChild(frag);
+})();
+
+/* ---- فراشة ---- */
+const fly=document.getElementById('fly');
+const wl=document.getElementById('wl'), wr=document.getElementById('wr');
+(function wings(){
+  const wing=(p,d)=>{
+    const add=(n,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);};
+    add('path',{d:`M0 0 C ${-26*d} -34 ${-58*d} -36 ${-62*d} -10 C ${-65*d} 8 ${-38*d} 14 ${-2*d} 4 Z`,
+      fill:'url(#wingG)',stroke:'rgba(10,20,60,.55)','stroke-width':1.6});
+    add('path',{d:`M ${-4*d} 4 C ${-32*d} 10 ${-48*d} 30 ${-34*d} 44 C ${-20*d} 52 ${-6*d} 34 ${-1*d} 12 Z`,
+      fill:'url(#wingG)',stroke:'rgba(10,20,60,.5)','stroke-width':1.4,opacity:.95});
+    add('circle',{cx:-40*d,cy:-14,r:5,fill:'rgba(255,255,255,.5)'});
+    add('circle',{cx:-26*d,cy:24,r:3,fill:'rgba(255,255,255,.38)'});
+  };
+  wing(wl,-1); wing(wr,1);
+})();
+
+const LAND={x:648,y:335};
+const bez=(p0,p1,p2,p3,t)=>{const u=1-t;return{x:u*u*u*p0.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,
+  y:u*u*u*p0.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y};};
+
+/* تحويل إحداثيات الـ viewBox لمساحة الشاشة (نفس contain + محاذاة تحت) */
+let map={s:1,ox:0,oy:0};
+const sceneEl=document.querySelector('.scene');
+const bouquet=document.getElementById('bouquet');
+const VBW=1035, VBH=1319;
+function measure(){
+  const sr=sceneEl.getBoundingClientRect(), r=bouquet.getBoundingClientRect();
+  const s=Math.min(r.width/VBW, r.height/VBH);
+  map={s, ox:(r.left-sr.left)+(r.width-VBW*s)/2, oy:(r.top-sr.top)+(r.height-VBH*s),
+       flyS:(r.width/600)*0.92};
+}
+measure();
+requestAnimationFrame(measure);
+addEventListener('load',measure);
+bouquet.addEventListener('load',measure);
+addEventListener('resize',measure,{passive:true});
+addEventListener('orientationchange',()=>setTimeout(measure,150));
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function pose(t){
+  const cycle=13, ct=t%cycle;
+  let pos, rot=0, flap;
+  if(ct<6.2){
+    const p=ct/6.2, e=1-Math.pow(1-p,2.2);
+    pos=bez({x:1210,y:-140},{x:980,y:40},{x:800,y:190},LAND,e);
+    flap=1; rot=-14+10*Math.sin(ct*4);
+  }else if(ct<9.6){
+    pos=LAND; flap=.18+.16*Math.sin((ct-6.2)*3.2); rot=-18;
+  }else{
+    const p=(ct-9.6)/(cycle-9.6), e=p*p;
+    pos=bez(LAND,{x:700,y:210},{x:980,y:40},{x:1150,y:-160},e);
+    flap=1; rot=-10-14*p;
+  }
+  const x=map.ox+pos.x*map.s, y=map.oy+pos.y*map.s;
+  fly.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${map.flyS.toFixed(3)})`;
+  const f=Math.max(.12,Math.min(1,flap))*(.22+.78*Math.abs(Math.sin(t*16)));
+  wl.setAttribute('transform',`scale(${f.toFixed(3)} 1)`);
+  wr.setAttribute('transform',`scale(${f.toFixed(3)} 1)`);
+}
+
+/* ---- الكارت ---- */
+const card=document.getElementById('card');
+function toggleCard(){
+  const open=document.body.classList.toggle('open');
+  card.setAttribute('aria-expanded',open?'true':'false');
+  if(navigator.vibrate) navigator.vibrate(10);
+}
+card.addEventListener('click',toggleCard);
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCard();}});
+
+/* ---- لفّ البوكيه بالإيد ---- */
+const tilt=document.getElementById('tilt');
+const MAX_RZ=13, MAX_RX=10;
+let dragging=false, sx=0, sy=0, rz=0, rx=0, baseRz=0, baseRx=0, moved=false, dragged=false;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function applyTilt(z,x){
+  const k=Math.max(Math.abs(z)/MAX_RZ,Math.abs(x)/MAX_RX);
+  const sc=(1-0.075*k).toFixed(4);
+  tilt.style.transform=`rotate(${z.toFixed(2)}deg) rotateX(${x.toFixed(2)}deg) scale(${sc})`;
+}
+function dragStart(e){
+  dragging=true; moved=false; sx=e.clientX; sy=e.clientY; baseRz=rz; baseRx=rx;
+  tilt.classList.add('dragging'); sceneEl.classList.add('grabbing');
+  if(sceneEl.setPointerCapture && e.pointerId!=null){try{sceneEl.setPointerCapture(e.pointerId);}catch(_){}}
+}
+function dragMove(e){
+  if(!dragging) return;
+  const dx=e.clientX-sx, dy=e.clientY-sy;
+  if(Math.abs(dx)+Math.abs(dy)>4) moved=true;
+  rz=clamp(baseRz+dx*0.11,-MAX_RZ,MAX_RZ);
+  rx=clamp(baseRx-dy*0.09,-MAX_RX,MAX_RX);
+  applyTilt(rz,rx);
+}
+function dragEnd(){
+  if(!dragging) return;
+  dragging=false; tilt.classList.remove('dragging'); sceneEl.classList.remove('grabbing');
+  rz=0; rx=0; applyTilt(0,0);
+  if(moved && !dragged){ dragged=true; document.body.classList.add('dragged'); }
+}
+sceneEl.addEventListener('pointerdown',dragStart);
+sceneEl.addEventListener('pointermove',dragMove,{passive:true});
+sceneEl.addEventListener('pointerup',dragEnd);
+sceneEl.addEventListener('pointercancel',dragEnd);
+sceneEl.addEventListener('pointerleave',dragEnd);
+addEventListener('blur',dragEnd);
+
+/* ---- تشغيل ---- */
+const still=q.has('still');
+if(still) document.body.classList.add('noanim');
+if(q.has('open')) {document.body.classList.add('open');card.setAttribute('aria-expanded','true');}
+if(q.has('drag')){const d=(q.get('drag')||'0,0').split(',').map(Number);
+  applyTilt(clamp((d[0]||0)*0.11,-MAX_RZ,MAX_RZ), clamp(-(d[1]||0)*0.09,-MAX_RX,MAX_RX));}
+
+if(still || reduce){
+  const at=reduce&&!still?7.4:parseFloat(q.get('t')||'7');
+  requestAnimationFrame(()=>{measure();pose(at);});
+  setTimeout(()=>{measure();pose(at);},400);
+}else{
+  const t0=performance.now();
+  (function loop(now){
+    pose((now-t0)/1000);
+    requestAnimationFrame(loop);
+  })(t0);
+}
+</script>
+</body>
+</html>
