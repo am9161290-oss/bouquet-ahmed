@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nesreen 🌹</title>
-<meta name="theme-color" content="#2a1730">
+<meta name="theme-color" content="#070406">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nesreen 🌹">
 <meta property="og:url" content="https://am9161290-oss.github.io/bouquet-ahmed/?v=8">
@@ -29,12 +29,16 @@
     height:100vh; height:100dvh;
     display:grid; grid-template-rows:minmax(0,1fr) auto;
     font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
-    background:radial-gradient(120% 80% at 50% 14%, #5a3352 0%, #43264a 34%, #2c1a37 64%, #170e21 100%);
+    background:
+      radial-gradient(130% 55% at 50% 106%, rgba(170,18,40,.62) 0%, rgba(120,10,30,.26) 48%, rgba(0,0,0,0) 76%),
+      radial-gradient(90% 50% at 50% -8%, rgba(70,26,50,.24) 0%, rgba(0,0,0,0) 65%),
+      linear-gradient(180deg,#070406 0%, #0c0507 34%, #1c070b 56%, #3a0911 76%, #5c0c18 90%, #6e0f1d 100%);
     overscroll-behavior:none;
   }
 
   /* ---------- background ---------- */
   .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:strict;z-index:0}
+  .bg.front{z-index:2} /* فوق البوكيه وتحت الكارت */
   .bg i{position:absolute;border-radius:50%;opacity:.2;will-change:transform,opacity;
     background:radial-gradient(circle at 35% 35%, rgba(255,226,236,.85), rgba(255,170,200,.22) 45%, rgba(255,170,200,0) 70%);
     animation:float linear infinite}
@@ -43,11 +47,20 @@
     background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.65) 40%,rgba(255,255,255,0) 72%);
     animation:twinkle 4s ease-in-out infinite}
   @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.85;transform:scale(1)}}
-  .bg u{position:absolute;top:-24px;pointer-events:none;opacity:0;will-change:transform,opacity;
-    border-radius:60% 60% 60% 60% / 80% 80% 40% 40%;
-    background:linear-gradient(160deg,#e8304f,#9c0d28);
-    animation:fall linear infinite}
-  @keyframes fall{0%{transform:translate3d(0,-6vh,0) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translate3d(var(--dx,20px),108vh,0) rotate(320deg);opacity:0}}
+  .bg u{position:absolute;top:0;pointer-events:none;will-change:transform;text-decoration:none;
+    transform:translate3d(0,-12vh,0);animation:fall linear infinite}
+  .bg u img{display:block;width:100%;height:auto;backface-visibility:visible;will-change:transform;
+    animation:tumble ease-in-out infinite alternate}
+  @keyframes fall{
+    0%{transform:translate3d(0,-12vh,0)}
+    33%{transform:translate3d(calc(var(--dx) * .9),29vh,0)}
+    66%{transform:translate3d(calc(var(--dx) * .1),70vh,0)}
+    100%{transform:translate3d(var(--dx),112vh,0)}
+  }
+  @keyframes tumble{
+    from{transform:rotate(var(--r0)) rotate3d(1,.5,0,-35deg)}
+    to{transform:rotate(var(--r1)) rotate3d(.4,1,0,65deg)}
+  }
 
   /* ---------- bouquet ---------- */
   .scene{position:relative;min-height:0;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -135,7 +148,8 @@
     .hint{font-size:12.5px}
   }
   @media (prefers-reduced-motion:reduce){
-    .bg i,.bg b,.bg u,.hint{animation:none}
+    .bg i,.bg b,.bg u,.bg u img,.hint{animation:none}
+    .bg u{display:none}
     .bq,.stage{animation:none}
     .bg i{opacity:.18}
   }
@@ -143,6 +157,7 @@
 </head>
 <body>
 <div class="bg" id="bg" aria-hidden="true"></div>
+<div class="bg front" id="bgFront" aria-hidden="true"></div>
 
 <div class="scene">
   <div class="art" id="art">
@@ -238,11 +253,25 @@ CONFIG.lines.forEach(l=>{const li=document.createElement('li');li.textContent=l;
     s.style.cssText=`left:${R(4,96)}%;top:${R(4,96)}%;animation-delay:-${R(0,4)}s`;
     frag.appendChild(s);
   }
-  for(let i=0;i<5;i++){
-    const p=document.createElement('u'), w=R(7,11);
-    p.style.cssText=`width:${w}px;height:${w*1.25}px;left:${R(4,96)}%;animation-duration:${R(13,22)}s;animation-delay:-${R(0,18)}s;--dx:${R(-40,40)}px`;
-    frag.appendChild(p);
-  }
+  /* ورق ورد حقيقي: 3 أعماق (بعيد صغير ومغبّش، وسط، قريب أكبر) */
+  const LAYERS=[
+    {n:8,w:[14,20],blur:1.2,op:.75,dur:[14,20]},
+    {n:8,w:[24,34],blur:0,  op:1,  dur:[9,14]},
+    {n:4,w:[30,44],blur:.8, op:.96,dur:[8,11],front:true}
+  ];
+  let k=0;
+  const front=document.getElementById('bgFront');
+  LAYERS.forEach(L=>{
+    for(let i=0;i<L.n;i++,k++){
+      const p=document.createElement('u'), img=document.createElement('img'), dur=R(L.dur[0],L.dur[1]);
+      const left=((i+R(.15,.85))/L.n)*94;
+      p.style.cssText=`width:${R(L.w[0],L.w[1])}px;left:${left}%;opacity:${L.op};animation-duration:${dur}s;animation-delay:-${R(0,dur)}s;--dx:${R(-55,55)}px`+(L.blur?`;filter:blur(${L.blur}px)`:'');
+      img.src=`petal${k%6+1}.webp`; img.alt=''; img.decoding='async';
+      const r0=R(0,360);
+      img.style.cssText=`--r0:${r0}deg;--r1:${r0+(rnd()<.5?-1:1)*R(80,200)}deg;animation-duration:${R(2.4,4.8)}s;animation-delay:-${R(0,5)}s`;
+      p.appendChild(img); (L.front?front:frag).appendChild(p);
+    }
+  });
   box.appendChild(frag);
 })();
 
